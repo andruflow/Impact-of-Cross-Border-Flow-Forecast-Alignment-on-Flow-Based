@@ -1,0 +1,57 @@
+name: fbmc-flow-analysis
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+  - gurobi
+dependencies:
+  # Python version
+  - python=3.10
+
+  # Core scientific computing
+  - numpy>=1.21.0
+  - pandas>=1.3.0
+  - scipy>=1.7.0
+
+  # Optimization solver
+  - gurobi>=10.0.0
+
+  # Machine Learning & Deep Learning
+  - pytorch>=2.0.0
+  - torchvision
+  - torchaudio
+  - cpuonly  # Remove this line if you need GPU support
+  - scikit-learn>=1.0.0
+
+  # Visualization
+  - matplotlib>=3.4.0
+  - seaborn>=0.11.0
+  - networkx>=2.6.0
+
+  # Data handling
+  - openpyxl>=3.0.0  # For reading Excel files
+
+  # Utilities
+  - pip
+
+  # Optional but recommended
+  - jupyter
+  - ipykernel
+  - notebook
+
+  # Install additional packages via pip if needed
+  # - pip:
+  #   - any-additional-packages
+
+# Installation instructions:
+# 1. Install conda/miniconda if not already installed
+# 2. Create the environment: conda env create -f environment.yml
+# 3. Activate the environment: conda activate fbmc-flow-analysis
+# 4. Verify Gurobi license: python -c "import gurobipy; print(gurobipy.gurobi.version())"
+#
+# Notes:
+# - Gurobi requires a valid license (academic licenses are free for students/faculty)
+#   Visit: https://www.gurobi.com/downloads/
+# - If you need GPU support for PyTorch, remove the 'cpuonly' line and ensure
+#   you have CUDA installed on your system
+# - To update the environment: conda env update -f environment.yml --prune
